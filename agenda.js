@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const scopeSelect = $('scope');
 const zone = 'America/Sao_Paulo';
 const timeFormat = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, timeStyle: 'medium' });
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { timeZone: zone, dateStyle: 'full' });
@@ -51,7 +52,7 @@ function render() {
   const first = new Date(Date.UTC(year, month, 1));
   const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
   $('month').textContent = first.toLocaleDateString('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
-  const scope = $('scope').value;
+  const scope = scopeSelect.value;
   const events = entries(year).filter(([m, , , regions]) => m === month + 1 && (scope === 'all' || regions.includes(scope))).sort((a,b) => a[1] - b[1]);
   const grid = $('calendar');
   const list = $('holidays');
@@ -93,11 +94,11 @@ function tick() {
   const date = dateFormat.format(now);
   if ($('clock-date').textContent !== date) {
     $('clock-date').textContent = date;
-    render();
+    if (scopeSelect) render();
   }
 }
-$('prev').addEventListener('click', () => move(-1));
-$('next').addEventListener('click', () => move(1));
-$('scope').addEventListener('change', render);
+$('prev')?.addEventListener('click', () => move(-1));
+$('next')?.addEventListener('click', () => move(1));
+scopeSelect?.addEventListener('change', render);
 tick();
 setInterval(tick, 1000);
