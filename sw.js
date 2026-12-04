@@ -1,4 +1,4 @@
-const CACHE = 'als-central-v3';
+const CACHE = 'als-central-v4';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './agenda.html', './campo.html', './operacao.css', './agenda.js', './campo.js', './offline.js'

@@ -28,3 +28,20 @@
 
 
 .calendar-bar h2::first-letter {text-transform:uppercase}
+
+.agenda-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;align-items:start}
+.home-agenda {background:transparent}
+.home-agenda .clock {font-size:clamp(2rem,6vw,3.5rem)}
+.parameter-list {display:block}
+.parameter-list > div {padding:.75rem 0;border-bottom:1px solid #dce8e1}
+.parameter-list dt {font-weight:750}
+.parameter-list dt span {font-size:.875rem;font-weight:500;color:#52665d;display:inline-block;margin-left:.45rem}
+.parameter-list dd {text-align:left;font-weight:400}
+.parameter-list p {margin:.4rem 0}
+.parameter-source {font-size:.875rem}
+@media(max-width:650px) {
+  .agenda-layout {display:block}
+  .home-agenda .agenda-layout section {padding:.75rem;margin-bottom:.65rem}
+  .home-agenda .calendar-bar {margin:.55rem 0}
+  .home-agenda .calendar-grid span {padding:.2rem .1rem}
+}
