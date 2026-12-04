@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo · ALS Central</title><link rel="stylesheet" href="operacao.css"><link rel="manifest" href="manifest.webmanifest">
+<script src="offline.js" defer></script><script src="campo.js" defer></script></head>
+<body class="operations"><main>
+<nav class="operation-nav" aria-label="ALS Central"><a href="index.html">Início</a><a href="agenda.html">Agenda</a><a href="campo.html" aria-current="page">Campo</a></nav>
+<h1>Campo</h1>
+<nav class="operation-nav" aria-label="Ferramentas de campo"><a href="#poco">Dados do poço</a><a href="#sistema">Volume do sistema</a><a href="#leituras">Leituras</a><a href="#guia">Guia de baixa vazão</a></nav>
+<section id="poco"><h2>Dados do poço</h2><div class="field-grid">
+<label>Identificação do poço<input id="well-id" type="text"></label>
+<label>Profundidade total (m)<input id="depth" type="number" inputmode="decimal" min="0" step="any"></label><label>Nível estático (m)<input id="static-level" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Diâmetro interno do poço (mm)<input id="well-diameter" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Profundidade da amostragem (m)<input id="sample-depth" type="number" inputmode="decimal" min="0" step="any"></label><label>Vol. Esgot. Min. conforme POP 139 (mL)<input id="minimum" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Vol. Total Esgotado medido (L)<input id="purged" type="number" inputmode="decimal" min="0" step="any"></label>
+</div><p id="well-error" role="status"></p><h3>Resultados</h3><dl>
+<dt>Coluna d’água (m)</dt><dd id="water-column">—</dd>
+<dt>Volume estagnado (L)</dt><dd id="well-volume">—</dd>
+<dt>Profundidade da amostragem (m)</dt><dd id="sample-result">—</dd>
+<dt>Vol. Esgot. Min. (mL)</dt><dd id="minimum-result">—</dd>
+<dt>Vol. Total Esgotado (L)</dt><dd id="purged-result">—</dd>
+</dl></section>
+<section id="sistema"><h2>Volume do sistema de baixa vazão</h2>
+<p>Inclua os trechos e componentes por onde passa a água. Use o diâmetro interno de cada mangueira e informe zero para componentes ausentes.</p>
+<div id="hoses"></div><button type="button" id="add-hose">Adicionar trecho</button>
+<div class="field-grid">
+<label>Volume interno da célula de fluxo (mL)<input id="cell-volume" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Volume interno dos demais componentes (mL)<input id="other-volume" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Vazão medida (mL/min)<input id="system-flow" type="number" inputmode="decimal" min="0" step="any"></label>
+</div><h3>Resultados</h3><dl><dt>Volume total do sistema (mL)</dt><dd id="system-volume">—</dd>
+<dt>Tempo estimado para renovar um volume (min)</dt><dd id="renewal-time">—</dd></dl>
+</section>
+<section id="leituras"><h2>Leituras durante a purga</h2>
+<p>Registre as medições na ordem em que foram feitas. O rebaixamento é calculado a partir do nível estático informado acima.</p>
+<div id="readings"></div><button type="button" id="add-reading">Adicionar leitura</button>
+</section>
+<section id="guia"><h2>Guia de baixa vazão</h2>
+<ol><li><strong>Prepare o poço.</strong> Registre o nível estático e instale a captação na posição definida no plano, com cuidado para evitar a agitação da coluna d’água.</li>
+<li><strong>Acompanhe a purga.</strong> Ajuste a vazão para o poço conforme o plano, acompanhe o rebaixamento e registre os parâmetros de campo. Verifique conexões e a presença de bolhas na célula.</li>
+<li><strong>Registre a estabilização e colete.</strong> Compare a sequência de leituras conforme o plano de amostragem e o POP 139. Registre desvios e siga a orientação do procedimento para o enchimento, a filtragem e a preservação das amostras.</li></ol>
+<p>Referência técnica: <a href="https://www.gov.br/cdtn/pt-br/centrais-de-conteudo/documentos-cgcre-abnt-nbr-iso-iec-17025/doq-cgcre-91/%40%40download/file#page=13">ABNT NBR 15847, citada nas orientações da Cgcre/Inmetro</a>.</p>
+<details><summary>Parâmetros de campo</summary><div class="table-scroll"><table><thead><tr><th>Parâmetro</th><th>Unidade</th><th>Em campo</th></tr></thead>
+<tbody><tr><th scope="row">Nível d’água</th><td>m</td><td>Meça a partir do mesmo ponto de referência no revestimento.</td></tr><tr><th scope="row">Vazão</th><td>mL/min</td><td>Registre a vazão observada e os ajustes durante a purga.</td></tr><tr><th scope="row">Temperatura</th><td>°C</td><td>Acompanhe a leitura na célula de fluxo.</td></tr><tr><th scope="row">pH</th><td>unid. de pH</td><td>Registre a leitura com o sensor calibrado.</td></tr><tr><th scope="row">Condutividade</th><td>µS/cm</td><td>Registre a unidade exibida e a compensação usada pelo instrumento.</td></tr><tr><th scope="row">Oxigênio dissolvido</th><td>mg/L</td><td>Verifique se há bolhas ou entrada de ar no circuito.</td></tr><tr><th scope="row">Potencial redox (ORP)</th><td>mV</td><td>Registre o valor com seu sinal.</td></tr><tr><th scope="row">Turbidez</th><td>NTU</td><td>Observe a tendência e anote mudanças de aspecto.</td></tr></tbody></table></div></details>
+<details><summary>Tolerâncias impressas na REN-AMS-009</summary><p>pH ±0,2 unidade · ORP ±20 mV · Condutividade ±5% · OD ±10% · Temperatura 0,5 °C. Use a sequência, a referência de comparação e os critérios previstos no procedimento da equipe.</p></details>
+</section><p id="storage-status" role="status"></p>
+</main></body></html>

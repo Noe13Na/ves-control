@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda · ALS Central</title><link rel="stylesheet" href="operacao.css"><link rel="manifest" href="manifest.webmanifest">
+<script src="offline.js" defer></script><script src="agenda.js" defer></script></head>
+<body class="operations"><main><nav class="operation-nav" aria-label="ALS Central"><a href="index.html">Início</a><a href="agenda.html" aria-current="page">Agenda</a><a href="campo.html">Campo</a></nav><h1>Agenda</h1>
+<section aria-labelledby="brasilia"><h2 id="brasilia">Horário de Brasília</h2>
+<time id="clock" class="clock"></time><span id="clock-date"></span></section>
+<section aria-label="Calendário de feriados">
+<label>Abrangência<select id="scope"><option value="all">Todas</option><option value="BR">Brasil</option><option value="MG">Minas Gerais</option><option value="BH">Belo Horizonte</option><option value="CT">Contagem</option></select></label>
+<div class="calendar-bar"><button id="prev" aria-label="Mês anterior">‹</button><h2 id="month" aria-live="polite"></h2><button id="next" aria-label="Próximo mês">›</button></div>
+<div id="calendar" class="calendar-grid" aria-hidden="true"></div><ul id="holidays"></ul>
+<p>Feriados previstos em lei. Pontos facultativos dependem do calendário de cada órgão.</p>
+<details><summary>Fontes oficiais</summary><ul>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10607.htm">Feriados nacionais</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l6802.htm">Nossa Senhora Aparecida</a> e <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm">Consciência Negra</a></li>
+<li><a href="https://www.almg.gov.br/atividade-parlamentar/leis/constituicao-estadual/?aba=pesquisa&amp;art=256&amp;pesquisou=true">Minas Gerais</a></li>
+<li><a href="https://prefeitura.pbh.gov.br/noticias/inconstitucionalidade-fundamenta-veto-ao-feriado-de-carnaval">Belo Horizonte</a></li>
+<li><a href="https://legislacao.contagem.mg.gov.br/legislacao/view/207319">Contagem</a></li>
+</ul></details></section></main></body></html>

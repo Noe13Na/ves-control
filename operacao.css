@@ -1,0 +1,30 @@
+.operation-nav {display:flex;gap:.5rem;margin:0 0 1rem;flex-wrap:wrap}
+.operation-nav a,.operations button {border:1px solid #c8dbd0;border-radius:.6rem;padding:.55rem .85rem;background:white;color:#075b43;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.operation-nav [aria-current] {background:#075b43;color:white;border-color:#075b43}
+.operations {margin:0;background:#eff6f1;color:#172f28;font:1rem system-ui,sans-serif}
+.operations * {box-sizing:border-box}
+.operations main {max-width:880px;margin:auto;padding:1rem}
+.operations section {background:white;border:1px solid #dce8e1;border-radius:1rem;padding:1rem;margin-bottom:1rem}
+.operations h1,.operations h2,.operations h3 {margin:.25em 0 .6em}
+.operations label {display:grid;gap:.35rem;font-weight:600}
+.operations input,.operations select {min-width:0;width:100%;padding:.55rem;border:1px solid #a5bbb0;border-radius:.4rem;font:inherit;background:white}
+.operations a {color:#075b43}
+.operations .operation-nav [aria-current] {color:white}
+.field-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.75rem 0}
+.clock {font-size:clamp(2rem,9vw,4rem);display:block;font-variant-numeric:tabular-nums;font-weight:750}
+.calendar-bar {display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin:1rem 0}
+.calendar-bar h2 {text-align:center;margin:0}
+.calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center}
+.calendar-grid span {padding:.4rem .1rem;border-radius:.4rem}
+.holiday {background:#deeee5;font-weight:750}
+.today {outline:2px solid #075b43;outline-offset:-2px}
+.table-scroll {overflow:auto}
+.operations table {border-collapse:collapse;width:100%}
+.operations th,.operations td {padding:.5rem;text-align:left;border-bottom:1px solid #dce8e1}
+.operations fieldset {border:1px solid #c8dbd0;border-radius:.6rem;margin:.75rem 0;padding:.6rem;min-width:0}
+.operations dl {display:grid;grid-template-columns:1fr auto;gap:.6rem}
+.operations dd {margin:0;font-weight:700;text-align:right}
+.operations summary {cursor:pointer;font-weight:650}
+
+
+.calendar-bar h2::first-letter {text-transform:uppercase}
